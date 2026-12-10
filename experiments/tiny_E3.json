@@ -1,0 +1,34 @@
+{
+  "experiment": "tiny_scale_players",
+  "defaults": {
+    "topology": "grid7",
+    "mobility": "ring_uniform",
+    "T": 10
+  },
+  "grid": {
+    "n_players": [
+      2,
+      8
+    ],
+    "strategy": [
+      "MDP-Random",
+      "MDP-MMLF"
+    ],
+    "rho": [
+      2
+    ],
+    "sigma": [
+      2
+    ],
+    "lambda_load": [
+      2
+    ],
+    "cap": [
+      1
+    ],
+    "seed": [
+      0,
+      1
+    ]
+  }
+}

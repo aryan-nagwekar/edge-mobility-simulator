@@ -1,0 +1,23 @@
+{
+  "experiment": "tiny_scale_topology",
+  "defaults": {
+    "strategy": "MDP-single",
+    "rho": 2,
+    "T": 10
+  },
+  "grid": {
+    "topology": [
+      "grid_full"
+    ],
+    "grid_size": [
+      3
+    ],
+    "mobility": [
+      "random_walk_grid"
+    ],
+    "solver": [
+      "vectorized",
+      "naive"
+    ]
+  }
+}

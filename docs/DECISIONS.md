@@ -1,0 +1,24 @@
+# Modeling decisions
+
+- A lap records 25 slots for 24 moves, including the initial slot and the return to AP 0.
+- Always is reactive (nearest edge to current AP); MDP and Myopic use the mobility prediction, as in EC+ §5.1. Actions take effect in the following slot.
+- Myopic uses migration plus expected next-slot transmission. The paper's nearest-edge and always-migrate terminology describes the same nearest-edge baseline. Myopic gives the separate strategy an explicit one-step objective. Equal immediate costs favor the current edge, then the lowest index.
+- Reporting latency defaults to 5 ms plus 2 ms per Manhattan hop, including when taxi transmission and migration costs use kilometers. For taxi data, hops count cell-coordinate differences.
+- Same-world players incur pairwise sync cost. Players share one world by default. The result row includes `load_cost` so the optional overload term can be audited.
+- Determinism checks compare run identity, traces and numerical outcomes. Elapsed time is measured on each run, and host and partition identify the execution environment.
+- AP paths use a mobility-only seed, shared across cost parameters and strategies. Policy randomness uses the full configuration ID and seed index. Trace session selection optionally takes a `cab:start_unix_s` ID.
+- Initial AP is 0 for the single-player clockwise ring. Other synthetic starts are uniformly sampled unless the config specifies initial AP IDs.
+- Taxi slots use Unix-aligned buckets. Empty buckets within a session carry the last valid AP, and fixes in AP cells outside the retained component interrupt playback. Each session includes its Unix start time so a future sweep can align concurrent cabs.
+- Weighted k-means uses fixed-seed weighted k-means++ initialization. Centers snap in index order to the nearest available AP, preserving the requested number of sites if two centers favor the same cell.
+- The taxi split is based on cab IDs represented by qualifying sessions. AP topology and edge sites use all geographic fixes as specified, while only training sessions contribute transition counts.
+- The synthetic fallback is a 24 by 24 full grid with edge stride 6. Its generated walks are split by synthetic cab ID and labeled synthetic in the output metadata and summary.
+- Free migration uses lowest-edge tie-breaking in the single-player MDP and its independent heuristics, per the architect review. With positive migration charges, ties favor the current edge. The joint solver favors the unchanged placement pair, then lexicographic action order.
+- The team’s MMLF implementation scores migrating by the single-player cost advantage, then visits players in descending advantage order, with player ID breaking ties. Each decision adds sync and the marginal load cost relative to other current or newly decided placements. EC+ §6.2.4 describes MMLF as placing “the user with the maximum migration likelihood first.” [EC+](https://winlab.rutgers.edu/~wuyang/papers/sec.pdf)
+- Joint policy evaluation scores all grid7 states at the E2 cost settings using the stationary linear equations. For MDP-Random the transition is the equal mixture of both player orders.
+- E1 uses one clockwise path per setting and 30 seeds for the biased ring. The path panels show seed 0 at the default discount. The paper’s Fig. 6c text refers to two hosting locations. The requested reproduction plot keeps two migrations as a reference level.
+- Figure 1 separates migration counts from distinct hosting edges and applies the paper’s location reference levels to the location panel. Figure 6d uses the first ratio with four clockwise locations at γ=0.9 and seed 0 to show departures slot by slot.
+- E3 uses a load price of 2 cost units per excess player. The load-on comparison varies capacity and sync price with all other paired-path controls fixed.
+- E5 concurrent sessions are aligned on global Unix slot boundaries. The sampler chooses a valid starting slot before drawing distinct cab IDs. It raises an error when the requested window cannot be supported.
+- The E4 loop ablation holds the transition expectation fixed and measures replacement of the broadcasted action costs by explicit loops. E4 excludes the loop variant above 100 APs.
+- B1 sizing uses the measured wall time of two E=1 cluster pilots to estimate startup overhead and workload slope, then checks the final one-executor run against the target before interpreting scaling.
+- Adding the solver selector changes the full configuration IDs, and therefore the policy RNG seeds for MDP-Random. The mobility-only seeds are unchanged. Phase 3 regenerates the E1 and E2 figures and tables from one configuration schema.

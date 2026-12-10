@@ -1,0 +1,401 @@
+{
+  "experiment": "scale_players_v2",
+  "defaults": {
+    "mobility": "ring_uniform",
+    "T": 150,
+    "cap_mode": "hard",
+    "sync_mode": "world_mean"
+  },
+  "grid": {
+    "topology": [
+      "grid7",
+      "grid11"
+    ],
+    "rho": [
+      0.5,
+      2,
+      4
+    ],
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "cases": [
+    {
+      "n_players": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "sigma": [
+        0.5
+      ],
+      "lambda_load": [
+        0
+      ],
+      "cap": [
+        4
+      ],
+      "strategy": [
+        "Never",
+        "Always",
+        "Myopic",
+        "MDP-single",
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "n_players": [
+        1,
+        2
+      ],
+      "sigma": [
+        0.5
+      ],
+      "lambda_load": [
+        0
+      ],
+      "cap": [
+        4
+      ],
+      "strategy": [
+        "MDP-optimal"
+      ]
+    },
+    {
+      "topology": [
+        "grid7"
+      ],
+      "n_players": [
+        8,
+        16
+      ],
+      "cap": [
+        1
+      ],
+      "sigma": [
+        0.5,
+        2
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "Never",
+        "Always",
+        "Myopic",
+        "MDP-single",
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid7"
+      ],
+      "n_players": [
+        8,
+        16,
+        32
+      ],
+      "cap": [
+        2
+      ],
+      "sigma": [
+        0.5,
+        2
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "Never",
+        "Always",
+        "Myopic",
+        "MDP-single",
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid7"
+      ],
+      "n_players": [
+        8,
+        16,
+        32
+      ],
+      "cap": [
+        4
+      ],
+      "sigma": [
+        0.5,
+        2
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "Never",
+        "Always",
+        "Myopic",
+        "MDP-single",
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid7"
+      ],
+      "n_players": [
+        8,
+        16
+      ],
+      "cap": [
+        1
+      ],
+      "sigma": [
+        5
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid7"
+      ],
+      "n_players": [
+        8,
+        16,
+        32
+      ],
+      "cap": [
+        2
+      ],
+      "sigma": [
+        5
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid11"
+      ],
+      "n_players": [
+        8,
+        16,
+        32
+      ],
+      "cap": [
+        1
+      ],
+      "sigma": [
+        0.5,
+        2
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "Never",
+        "Always",
+        "Myopic",
+        "MDP-single",
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid11"
+      ],
+      "n_players": [
+        8,
+        16,
+        32
+      ],
+      "cap": [
+        2
+      ],
+      "sigma": [
+        0.5,
+        2
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "Never",
+        "Always",
+        "Myopic",
+        "MDP-single",
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid11"
+      ],
+      "n_players": [
+        8,
+        16,
+        32
+      ],
+      "cap": [
+        4
+      ],
+      "sigma": [
+        0.5,
+        2
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "Never",
+        "Always",
+        "Myopic",
+        "MDP-single",
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid11"
+      ],
+      "n_players": [
+        8,
+        16,
+        32
+      ],
+      "cap": [
+        1
+      ],
+      "sigma": [
+        5
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid11"
+      ],
+      "n_players": [
+        8,
+        16,
+        32
+      ],
+      "cap": [
+        2
+      ],
+      "sigma": [
+        5
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    },
+    {
+      "topology": [
+        "grid7"
+      ],
+      "n_players": [
+        32
+      ],
+      "cap": [
+        1
+      ],
+      "sigma": [
+        0.5,
+        2
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "Never"
+      ]
+    },
+    {
+      "n_players": [
+        1,
+        2,
+        4
+      ],
+      "cap": [
+        1,
+        2
+      ],
+      "sigma": [
+        0.5,
+        2,
+        5
+      ],
+      "lambda_load": [
+        2
+      ],
+      "strategy": [
+        "MDP-Random",
+        "MDP-MMLF"
+      ]
+    }
+  ]
+}

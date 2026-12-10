@@ -1,0 +1,29 @@
+{
+  "experiment": "tiny_synthetic_trace_playback",
+  "defaults": {
+    "topology": "synthetic_random_walk",
+    "mobility": "trace",
+    "topology_path": "data/processed/synthetic_random_walk/topology.npz",
+    "T": 30
+  },
+  "grid": {
+    "trace_split": [
+      "train",
+      "test"
+    ],
+    "n_players": [
+      1,
+      2
+    ],
+    "strategy": [
+      "MDP-Random",
+      "MDP-MMLF"
+    ],
+    "rho": [
+      2
+    ],
+    "seed": [
+      0
+    ]
+  }
+}

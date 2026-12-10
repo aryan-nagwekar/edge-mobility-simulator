@@ -1,0 +1,70 @@
+{
+  "experiment": "scale_topology",
+  "defaults": {
+    "strategy": "MDP-single",
+    "rho": 2,
+    "T": 30
+  },
+  "grid": {
+    "seed": [
+      0
+    ]
+  },
+  "cases": [
+    {
+      "topology": [
+        "grid7",
+        "grid9",
+        "grid11",
+        "grid15",
+        "grid21"
+      ],
+      "mobility": [
+        "ring_uniform"
+      ],
+      "solver": [
+        "vectorized",
+        "naive"
+      ]
+    },
+    {
+      "topology": [
+        "grid_full"
+      ],
+      "grid_size": [
+        7,
+        9
+      ],
+      "edge_stride": [
+        3
+      ],
+      "mobility": [
+        "random_walk_grid"
+      ],
+      "solver": [
+        "vectorized",
+        "naive"
+      ]
+    },
+    {
+      "topology": [
+        "grid_full"
+      ],
+      "grid_size": [
+        11,
+        15,
+        21,
+        24
+      ],
+      "edge_stride": [
+        4
+      ],
+      "mobility": [
+        "random_walk_grid"
+      ],
+      "solver": [
+        "vectorized"
+      ]
+    }
+  ]
+}

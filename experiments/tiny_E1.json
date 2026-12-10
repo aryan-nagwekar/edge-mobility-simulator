@@ -1,0 +1,5 @@
+{
+  "experiment": "phase1_grid7_baselines",
+  "defaults": {"topology": "grid7", "mobility": "ring_clockwise", "T": 25, "per_slot": true},
+  "grid": {"strategy": ["Never", "Always", "Myopic"], "rho": [0, 2], "seed": [0]}
+}

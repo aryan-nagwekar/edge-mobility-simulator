@@ -1,0 +1,86 @@
+{
+  "experiment": "real_traces_v2",
+  "defaults": {
+    "topology": "sf_map",
+    "mobility": "trace",
+    "T": 30,
+    "cap_mode": "hard",
+    "sync_mode": "world_mean",
+    "cap": 1
+  },
+  "grid": {
+    "topology_path": [
+      "data/processed/sf_map_m8/topology.npz",
+      "data/processed/sf_map_m16/topology.npz",
+      "data/processed/sf_map_m32/topology.npz"
+    ],
+    "trace_split": [
+      "train",
+      "test"
+    ],
+    "n_players": [
+      2,
+      4,
+      8
+    ],
+    "strategy": [
+      "Never",
+      "Always",
+      "Myopic",
+      "MDP-single",
+      "MDP-Random",
+      "MDP-MMLF"
+    ],
+    "rho": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      30,
+      50
+    ],
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  }
+}

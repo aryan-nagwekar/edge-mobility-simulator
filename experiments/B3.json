@@ -1,0 +1,46 @@
+{
+  "experiment": "B3",
+  "defaults": {
+    "topology": "grid11",
+    "mobility": "ring_uniform",
+    "T": 300,
+    "n_players": 32,
+    "rho": 2,
+    "sigma": 2,
+    "lambda_load": 2,
+    "cap": 1
+  },
+  "grid": {
+    "strategy": [
+      "MDP-Random",
+      "MDP-MMLF"
+    ],
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ]
+  }
+}

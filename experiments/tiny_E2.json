@@ -1,0 +1,26 @@
+{
+  "experiment": "fig8_repro",
+  "defaults": {
+    "topology": "grid7",
+    "mobility": "ring_uniform",
+    "T": 150,
+    "n_players": 2,
+    "rho": 2,
+    "gamma": 0.9,
+    "per_slot": true
+  },
+  "grid": {
+    "strategy": [
+      "Never",
+      "Always",
+      "Myopic",
+      "MDP-single",
+      "MDP-optimal",
+      "MDP-Random",
+      "MDP-MMLF"
+    ],
+    "seed": [
+      0
+    ]
+  }
+}

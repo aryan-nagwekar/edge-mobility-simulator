@@ -1,0 +1,23 @@
+{
+  "experiment": "tiny_B1",
+  "defaults": {
+    "topology": "grid11",
+    "mobility": "ring_uniform",
+    "T": 300,
+    "n_players": 32,
+    "rho": 2,
+    "sigma": 2,
+    "lambda_load": 2,
+    "cap": 1
+  },
+  "grid": {
+    "strategy": [
+      "MDP-Random",
+      "MDP-MMLF"
+    ],
+    "seed": [
+      0,
+      1
+    ]
+  }
+}

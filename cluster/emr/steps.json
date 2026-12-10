@@ -1,0 +1,18 @@
+[
+  {
+    "Name": "EC+ Spark sweep",
+    "ActionOnFailure": "TERMINATE_CLUSTER",
+    "Type": "CUSTOM_JAR",
+    "Jar": "command-runner.jar",
+    "Args": [
+      "bash",
+      "-c",
+      "set -euo pipefail; work=\"$(mktemp -d)\"; aws s3 cp \"$1\" \"$work/\" --recursive; cd \"$work\"; rc=0; for attempt in 1 2; do timeout --kill-after=20 3600 spark-submit --master yarn --deploy-mode client --num-executors 8 --executor-cores 1 --driver-memory 1g --executor-memory 1g --conf spark.eventLog.enabled=true --conf spark.eventLog.dir=\"$3\" --py-files \"dist/edgesim.zip\" \"spark_jobs/sweep.py\" --exp \"experiments/E3.json\" --out \"$2\" --executors 8 --cores 1 --resume && break; rc=$?; if [[ \"$attempt\" == 2 || ( \"$rc\" != 124 && \"$rc\" != 137 ) ]]; then exit \"$rc\"; fi; done; aws s3 cp \"runs_meta/\" \"$4\" --recursive",
+      "--",
+      "s3://BUCKET/ecplus/code/",
+      "s3://BUCKET/ecplus/results/E3/",
+      "s3://BUCKET/ecplus/events/",
+      "s3://BUCKET/ecplus/runs_meta/"
+    ]
+  }
+]
