@@ -1,14 +1,12 @@
-# EC+ at Scale · Source code submission
+# Edge Mobility Simulator · Source code
 
 Aryan Nagwekar, Niyam Momaya, and Dileep Kumar
-
-Rutgers University · Cloud Computing and Big Data · Fall 2026
 
 This archive contains the simulator, mobility and trace preprocessing, analysis and plotting modules, experiment specifications, Spark jobs, benchmark scripts, and tests.
 
 ## Quick local check
 
-From the extracted `edge-placement-ecplus` directory, run:
+From the project directory, run:
 
 ```sh
 python3 -m venv .venv

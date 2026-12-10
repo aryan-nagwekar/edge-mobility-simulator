@@ -1,8 +1,15 @@
-# Mobility-Aware Edge Placement for VR Games
+# Edge Mobility Simulator
 
-Rutgers Cloud Computing and Big Data, Fall 2026. Aryan Nagwekar, Niyam Momaya and Dileep Kumar. The project reproduces and extends the edge placement study in §5 and §6.2 of [Zhang et al., EC+](https://winlab.rutgers.edu/~wuyang/papers/sec.pdf).
+Edge Mobility Simulator models when to migrate a multiplayer game service between servers as players move. It compares seven placement policies, from staying on the starting server to planning multiple players' placements jointly. Each simulation tracks transmission, migration, and synchronization costs and can enforce per-server capacity limits.
 
-Phase 1 implements the discrete-time simulator, Never, Always and Myopic baselines, synthetic mobility and offline taxi preprocessing. Phase 2 adds the discounted MDP solvers, sequential heuristics and local EC+ reproduction.
+The simulator runs on synthetic grids or recorded San Francisco taxi routes as a proxy for player movement. Apache Spark distributes independent runs across workers and writes results to Parquet for analysis. The implementation reproduces and extends the placement experiments from [Zhang et al., EC+](https://doi.org/10.1145/3132211.3134463).
+
+## Resources
+
+- [Experiment catalog](docs/EXPERIMENTS.md)
+- [Trace preparation](traces/README.md)
+- [Comparison with EC+](analysis/compare_paper.md)
+- [Results summary](analysis/results_summary.md)
 
 ## Run Phase 1 locally
 
